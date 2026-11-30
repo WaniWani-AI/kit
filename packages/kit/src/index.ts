@@ -107,6 +107,27 @@ export type SearchOptions = {
 	 */
 	invoking?: string;
 	invoked?: string;
+	/**
+	 * The citation URL for a passage. ChatGPT makes a `search` result into a
+	 * citation only when its `url` is a non-empty string, so this is what puts
+	 * source links under an answer.
+	 * https://developers.openai.com/api/docs/mcp#citation-behavior
+	 *
+	 * Unset reads `metadata.url`, which suits a corpus ingested one file per
+	 * page. An app that packs many pages into one file keeps the URL in the
+	 * passage text instead, and says here how to find it. A passage this returns
+	 * nothing for still comes back, without a `url`.
+	 */
+	cite?: (passage: SearchPassage) => string | undefined;
+};
+
+/** One knowledge base passage, as `cite` receives it. */
+export type SearchPassage = {
+	source: string;
+	heading: string;
+	content: string;
+	score: number;
+	metadata?: Record<string, string>;
 };
 
 /** The event categories the tracking backend recognises. */
